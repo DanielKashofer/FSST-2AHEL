@@ -50,7 +50,7 @@ int is_lower(const char c) {
 }
 
 char normalize(const char c) {
-    if (!is_upper(c) && !is_lower(c)) // !(is_upper(c) || is_lower(c)) -> De Morgan
+    if (!is_upper(c) && !is_lower(c)) 
         return -1;
     if (is_upper(c))
         return c + ('a' - 'A');
@@ -87,7 +87,6 @@ char ask() {
     return c;
 }
 
-// TODO: Abbruch wenn Wort gleich
 int main() {
     struct HangmanWord hw = {
         .secret = "MONSTER4EVER",
