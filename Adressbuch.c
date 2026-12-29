@@ -1,6 +1,7 @@
 // Kundenanforderung – Digitales Adressbuch
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 struct contact{
         char vname[50];
@@ -33,22 +34,66 @@ int menu () {// einfache textbasierte Bedienung, Überblick über sämtliche bis
 }
 
 
-create (struct contact *c, int i){ // Vornamen, den Nachnamen und die E-Mail-Adresse hinterlegen können, Kontaktdaten unkompliziert erfassen können,
-    printf("Geben Sie Vornamen des Kunden an: ");
-    scanf("%c", )
+void create (struct contact *c, int i){    // Vornamen, den Nachnamen und die E-Mail-Adresse hinterlegen können, Kontaktdaten unkompliziert erfassen können,
+    printf("Geben Sie den Vornamen des Kunden an: ");
+    scanf("%49s", c[i].vname);
 
-    
-} 
+    printf("Geben Sie den Nachnamen des Kunden an: ");
+    scanf("%49s", c[i].nname);
 
-list () {
-
+    printf("Geben Sie die E-Mail-Adresse des Kunden an: ");
+    scanf("%99s", c[i].email);
 }
+
+void list(struct contact *c, int anzahl) {
+
+    printf("\n~ Alle Kontakte ~\n\n");
+
+    if (anzahl == 0) {
+        printf("Keine Kontakte vorhanden!\n");
+    }
+    else {
+        for (int i = 0; i < anzahl; i++) {
+
+            printf("Kontakt %d\n.", i + 1);
+            printf("Vorname: %s\n", c[i].vname);
+            printf("Nachname: %s\n", c[i].nname);
+            printf("E-Mail: %s\n\n", c[i].email);
+
+        }
+    }
+}
+
+
+void search(struct contact *c, int anzahl) {
+
+    char suche[100];
+    int gefunden = 0;
+
+    printf("\nGeben Sie die E-Mail-Adresse ein: ");
+    scanf("%99s", suche);
+
+    for (int i = 0; i < anzahl; i++) {
+
+        if (strcmp(c[i].email, suche) == 0) {
+
+            printf("\nKontakt gefunden!\n");
+            printf("Vorname: %s\n", c[i].vname);
+            printf("Nachname: %s\n", c[i].nname);
+            printf("E-Mail: %s\n", c[i].email);
+
+            gefunden = 1;
+            break;
+        }
+    }
+
+    if (gefunden == 0) {
+        printf("\nKein Kontakt mit dieser E-Mail-Adresse gefunden!\n");
+    }
+}
+
 
 modify (){
-
-}
-
-search (){
 
 }
 
